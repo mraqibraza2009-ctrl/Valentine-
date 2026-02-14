@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+  }@keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+.container { background: rgba(0,0,0,0.5); max-width: 700px; margin: 50px auto; padding: 40px; border-radius: 25px; box-shadow: 0 0 30px rgba(0,0,0,0.7); text-align: center; position: relative; z-index: 2; }
+
+h1 { font-size: 2.5em; margin-bottom: 25px; color: #fff; }
+
+p, .reason { font-size: 1.2em; line-height: 1.8; white-space: pre-line; display: none; opacity: 0; transition: opacity 1s ease-in-out; }
+
+.reason { background: rgba(255, 255, 255, 0.2); padding: 15px; border-radius: 15px; margin: 15px 0; font-size: 1.1em; }
+
+.hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+.heart, .emoji-heart { position: absolute; transform: rotate(45deg); animation: floatUp linear infinite; }
+
+.heart::before, .heart::after { content: ''; position: absolute; width: 20px; height: 20px; background: red; border-radius: 50%; }
+
+.heart::before { top: -10px; left: 0; } .heart::after { left: 10px; top: 0; }
+
+.emoji-heart { font-size: 20px; width: auto; height: auto; transform: translateY(0) rotate(0deg); animation: floatEmoji linear infinite; }
+
+@keyframes floatUp { 0% { transform: translateY(100vh) rotate(45deg); opacity: 1; } 100% { transform: translateY(-150px) rotate(45deg); opacity: 0; } }
+
+@keyframes floatEmoji { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-300px) scale(1.5); opacity: 0; } }
+
+.confetti { position: fixed; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+.sparkle { position: absolute; width: 8px; height: 8px; background: #fff; border-radius: 50%; opacity: 0.8; animation: sparkleFall linear infinite; }
+
+@keyframes sparkleFall { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(100vh) scale(0.5); opacity: 0; } }
+
+.heart-button, .kiss-button, .music-button { margin-top: 20px; padding: 20px 35px; border-radius: 50px; background: linear-gradient(45deg, #ff4d6d, #ff85a2); border: none; font-size: 1.5em; cursor: pointer; color: #fff; box-shadow: 0 0 20px rgba(255,77,109,0.6); transition: transform 0.2s, box-shadow 0.2s; }
+
+.heart-button:hover, .kiss-button:hover, .music-button:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(255,77,109,0.9); }
+
+@media (max-width: 768px) { .container { padding: 25px; margin: 30px auto; } h1 { font-size: 2em; } p, .reason { font-size: 1em; } .heart-button, .kiss-button, .music-button { font-size: 1.2em; padding: 15px 25px; } } </style>
+
+</head>
+<body><audio id="bg-music" src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" loop></audio> <button class="music-button" id="music-btn">Play Music 🎵</button>
+
+<div class="container">
+  <h1>Open my heart for you 💌</h1>
+  <button class="kiss-button" id="kiss-btn">Send a kiss 💋</button>
+  <p id="love-letter"></p>
+  <div class="reason">You make me smile even on my worst days 😊💛</div>
+  <div class="reason">Your love gives me courage and strength 💪💖</div>
+  <div class="reason">Being with you in my thoughts feels like heaven 🌸✨</div>
+  <div class="reason">I love how you understand me like no one else 🤍🫂</div>
+</div><div class="hearts"></div>
+<div class="confetti"></div><script>
+const kissBtn = document.getElementById('kiss-btn');
+const letter = document.getElementById('love-letter');
+const reasons = document.querySelectorAll('.reason');
+const music = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+
+const letterLines = [
+  "I love you because you give me peace 🫀✨",
+  "Your voice makes my day better 😊💖",
+  "The way you care makes me feel so special 🤍",
+  "You’re real with me, never fake 💯",
+  "And most importantly, everything feels a little more beautiful just because you’re in my life 🌸💫",
+  "That’s why I love you ❤️",
+  "No matter where the world takes us, my heart is only yours 😘❤️‍🔥",
+  "You are my most beautiful choice today and always 💖♾️"
+];
+
+function typeLetter(lines, element, i=0, j=0){
+  if(i < lines.length){
+    if(j < lines[i].length){
+      element.innerHTML += lines[i][j];
+      setTimeout(()=> typeLetter(lines, element, i, j+1), 50);
+    } else {
+      element.innerHTML += '<br>';
+      setTimeout(()=> typeLetter(lines, element, i+1, 0), 200);
+    }
+  }
+}
+
+kissBtn.addEventListener('click', ()=>{
+  letter.style.display = 'block';
+  letter.style.opacity = 1;
+  reasons.forEach(r => { r.style.display = 'block'; r.style.opacity = 1; });
+  typeLetter(letterLines, letter);
+
+  for(let i=0;i<20;i++){
+    const emoji = document.createElement('div');
+    emoji.classList.add('emoji-heart');
+    const rect = kissBtn.getBoundingClientRect();
+    emoji.style.left = rect.left + Math.random()*50 - 25 + 'px';
+    emoji.style.top = rect.top + 'px';
+    emoji.style.position = 'fixed';
+    emoji.style.fontSize = (20+Math.random()*15)+'px';
+    emoji.textContent = '💋';
+    emoji.style.animation = `floatEmoji ${2+Math.random()*2}s linear forwards`;
+    document.body.appendChild(emoji);
+    setTimeout(()=> emoji.remove(),4000);
+  }
+});
+
+musicBtn.addEventListener('click', ()=>{
+  if(music.paused){ music.play(); musicBtn.textContent='Pause Music 🎵'; }
+  else { music.pause(); musicBtn.textContent='Play Music 🎵'; }
+});
+
+// Floating hearts & emojis
+const heartsContainer = document.querySelector('.hearts');
+const heartColors = ['#ff4d6d','#ff85a2','#ffb3c6','#ff6699','#ff1a75'];
+const emojiList = ['💖','❤️','💘','💞','💕'];
+for(let i=0;i<30;i++){
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.width = heart.style.height = (10 + Math.random()*25) + 'px';
+  heart.style.animationDuration = (5 + Math.random()*5) + 's';
+  heart.style.background = heartColors[Math.floor(Math.random()*heartColors.length)];
+  heart.style.opacity = Math.random();
+  heartsContainer.appendChild(heart);
+
+  const emoji = document.createElement('div');
+  emoji.classList.add('emoji-heart');
+  emoji.style.left = Math.random()*100+'vw';
+  emoji.style.animation = `floatEmoji ${5+Math.random()*5}s linear infinite`;
+  emoji.style.fontSize = (15+Math.random()*25)+'px';
+  emoji.style.opacity = Math.random();
+  emoji.textContent = emojiList[Math.floor(Math.random()*emojiList.length)];
+  heartsContainer.appendChild(emoji);
+}
+
+// Confetti / sparkle
+const confettiContainer = document.querySelector('.confetti');
+for(let i=0;i<50;i++){
+  const sparkle = document.createElement('div');
+  sparkle.classList.add('sparkle');
+  sparkle.style.left = Math.random()*100+'vw';
+  sparkle.style.animationDuration = (3+Math.random()*5)+'s';
+  sparkle.style.width = sparkle.style.height = (5+Math.random()*10)+'px';
+  confettiContainer.appendChild(sparkle);
+}
+</script></body>
+</html>
